@@ -1,0 +1,7 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_P2P_PAYMENT alias PaymentRecord
+{
+  use create;
+}

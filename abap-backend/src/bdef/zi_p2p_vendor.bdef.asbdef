@@ -1,0 +1,41 @@
+managed implementation in class zbp_i_p2p_vendor unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_VENDOR alias Vendor
+persistent table zp2p_vendor
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) VendorUuid, VendorId, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) VendorUuid;
+  field ( mandatory ) VendorName, Email, GstNumber, PaymentTerms;
+
+  determination setVendorId on save { create; }
+  validation validateVendorData on save { create; update; field VendorName, Email, GstNumber, VendorStatus; }
+
+  mapping for zp2p_vendor
+  {
+    VendorUuid         = vendor_uuid;
+    VendorId           = vendor_id;
+    VendorName         = vendor_name;
+    ContactPerson      = contact_person;
+    Email              = email;
+    Phone              = phone;
+    Address            = address;
+    City               = city;
+    GstNumber          = gst_number;
+    PaymentTerms       = payment_terms;
+    VendorStatus       = vendor_status;
+    CreatedDate        = created_date;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

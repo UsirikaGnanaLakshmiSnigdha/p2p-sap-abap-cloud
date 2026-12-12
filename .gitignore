@@ -1,0 +1,16 @@
+# Local SQLite demo databases (auto-generated on startup from sample-data/seed-data.json)
+*.db
+*.db-shm
+*.db-wal
+
+# Node / UI5 build artifacts
+node_modules/
+dist/
+.ui5/
+
+# IDE & OS metadata
+.vscode/
+.settings/
+.DS_Store
+Thumbs.db
+*.log

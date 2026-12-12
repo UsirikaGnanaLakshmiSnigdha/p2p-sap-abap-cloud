@@ -1,0 +1,17 @@
+@EndUserText.label: 'P2P Procurement & Inventory OData V4 Service Definition'
+define service ZUI_P2P_PROCUREMENT_O4 {
+  expose ZC_P2P_VENDOR          as Vendors;
+  expose ZC_P2P_WAREHOUSE       as Warehouses;
+  expose ZC_P2P_MATERIAL        as Materials;
+  expose ZC_P2P_PR              as PurchaseRequisitions;
+  expose ZC_P2P_RFQ             as RfqQuotations;
+  expose ZC_P2P_PO              as PurchaseOrders;
+  expose ZC_P2P_GR              as GoodsReceipts;
+  expose ZC_P2P_INVENTORY       as Inventory;
+  expose ZC_P2P_STOCKMOV        as StockMovements;
+  expose ZC_P2P_INVOICE         as SupplierInvoices;
+  expose ZC_P2P_PAYMENT         as PaymentRecords;
+  expose ZC_P2P_USER_ROLE       as UserRoles;
+  expose ZC_P2P_PROC_ANALYTICS  as ProcurementAnalytics;
+  expose ZC_P2P_LOW_STOCK_ALERT as LowStockAlerts;
+}

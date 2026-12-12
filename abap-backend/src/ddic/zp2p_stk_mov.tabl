@@ -1,0 +1,25 @@
+@EndUserText.label : 'P2P Stock Movement History'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_stk_mov {
+
+  key client            : abap.clnt not null;
+  key movement_uuid     : sysuuid_x16 not null;
+  movement_id           : abap.char(20) not null;
+  material_uuid         : sysuuid_x16 not null;
+  material_id           : abap.char(16) not null;
+  warehouse_id          : abap.char(16) not null;
+  movement_type         : abap.char(20) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_stk_mov.uom'
+  quantity              : abap.quan(13,3) not null;
+  uom                   : abap.unit(3) not null;
+  reference_document    : abap.char(30) not null;
+  movement_date         : abap.dats not null;
+  remarks               : abap.char(255);
+  created_by            : abp_creation_user;
+  created_at            : abp_creation_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

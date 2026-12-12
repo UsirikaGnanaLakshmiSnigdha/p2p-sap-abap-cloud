@@ -1,0 +1,9 @@
+@EndUserText.label: 'Access control for ZI_P2P_PR'
+@MappingRole: true
+define role ZI_P2P_PR {
+  grant select on ZI_P2P_PR
+    where ( ) = aspect pfcg_auth( ZP2P_AUTH, ZP2P_ROLE = 'ADMIN', ACTVT = '03' )
+       or ( ) = aspect pfcg_auth( ZP2P_AUTH, ZP2P_ROLE = 'PURCHASE_MANAGER', ACTVT = '03' )
+       or ( RequesterId ) = aspect user
+       and ( ) = aspect pfcg_auth( ZP2P_AUTH, ZP2P_ROLE = 'EMPLOYEE', ACTVT = '03' );
+}

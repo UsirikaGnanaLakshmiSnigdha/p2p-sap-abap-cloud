@@ -1,0 +1,26 @@
+@EndUserText.label : 'P2P Inventory Management'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_inventory {
+
+  key client            : abap.clnt not null;
+  key inventory_uuid    : sysuuid_x16 not null;
+  inventory_id          : abap.char(20) not null;
+  material_uuid         : sysuuid_x16 not null;
+  material_id           : abap.char(16) not null;
+  warehouse_id          : abap.char(16) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_inventory.uom'
+  available_quantity    : abap.quan(13,3) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_inventory.uom'
+  reserved_quantity     : abap.quan(13,3) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_inventory.uom'
+  reorder_level         : abap.quan(13,3) not null;
+  uom                   : abap.unit(3) not null;
+  last_updated_date     : abap.dats not null;
+  last_changed_by       : abp_lastchange_user;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

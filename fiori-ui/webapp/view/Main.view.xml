@@ -1,0 +1,212 @@
+<mvc:View
+  controllerName="p2p.procurement.fiori.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:tnt="sap.tnt"
+  xmlns:f="sap.f"
+  displayBlock="true">
+  <tnt:ToolPage id="toolPage">
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Button icon="sap-icon://menu2" type="Transparent" press=".onSideNavButtonPress" />
+        <Title text="{i18n>shellTitle}" level="H2" />
+        <ToolbarSpacer />
+        <ObjectStatus text="OData V4: ZUI_P2P_PROCUREMENT_O4" state="Information" />
+      </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+      <tnt:SideNavigation id="sideNavigation" selectedKey="pr" itemSelect=".onNavSelect">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem text="{i18n>tabPR}" icon="sap-icon://request" key="pr" />
+          <tnt:NavigationListItem text="{i18n>tabPO}" icon="sap-icon://sales-order" key="po" />
+          <tnt:NavigationListItem text="{i18n>tabGR}" icon="sap-icon://shipping-status" key="gr" />
+          <tnt:NavigationListItem text="{i18n>tabInventory}" icon="sap-icon://inventory" key="inv" />
+          <tnt:NavigationListItem text="{i18n>tabInvoices}" icon="sap-icon://receipt" key="invoice" />
+          <tnt:NavigationListItem text="{i18n>tabPayments}" icon="sap-icon://money-bills" key="payment" />
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+    <tnt:mainContents>
+      <NavContainer id="navContainer" initialPage="pagePr">
+        <Page id="pagePr" title="{i18n>tabPR}">
+          <content>
+            <Table id="prTable" items="{/PurchaseRequisitions}" growing="true" growingThreshold="20">
+              <headerToolbar>
+                <OverflowToolbar>
+                  <Title text="Purchase Requisitions (RAP OData V4)" />
+                  <ToolbarSpacer />
+                  <Button text="{i18n>btnSubmitPR}" type="Emphasized" press=".onSubmitPr" />
+                  <Button text="{i18n>btnApprovePR}" type="Accept" press=".onApprovePr" />
+                </OverflowToolbar>
+              </headerToolbar>
+              <columns>
+                <Column><Text text="Requisition ID" /></Column>
+                <Column><Text text="Material" /></Column>
+                <Column><Text text="Quantity" /></Column>
+                <Column><Text text="Estimated Price" /></Column>
+                <Column><Text text="Department" /></Column>
+                <Column><Text text="Status" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Active">
+                  <cells>
+                    <ObjectIdentifier title="{PrId}" text="{RequesterId}" />
+                    <Text text="{MaterialName}" />
+                    <ObjectNumber number="{Quantity}" unit="{Uom}" />
+                    <ObjectNumber number="{EstimatedPrice}" unit="{CurrencyCode}" />
+                    <Text text="{Department}" />
+                    <ObjectStatus text="{ApprovalStatus}" state="{= ${ApprovalStatus} === 'APPROVED' ? 'Success' : (${ApprovalStatus} === 'REJECTED' ? 'Error' : 'Warning') }" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+        <Page id="pagePo" title="{i18n>tabPO}">
+          <content>
+            <Table id="poTable" items="{/PurchaseOrders}" growing="true">
+              <headerToolbar>
+                <OverflowToolbar>
+                  <Title text="Purchase Orders" />
+                  <ToolbarSpacer />
+                  <Button text="{i18n>btnApprovePO}" type="Accept" press=".onApprovePo" />
+                </OverflowToolbar>
+              </headerToolbar>
+              <columns>
+                <Column><Text text="PO ID" /></Column>
+                <Column><Text text="Vendor" /></Column>
+                <Column><Text text="Material" /></Column>
+                <Column><Text text="Ordered / Received" /></Column>
+                <Column><Text text="Grand Total" /></Column>
+                <Column><Text text="Status" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <ObjectIdentifier title="{PoId}" text="{OrderDate}" />
+                    <Text text="{VendorName}" />
+                    <Text text="{MaterialName}" />
+                    <Text text="{Quantity} / {ReceivedQuantity} {Uom}" />
+                    <ObjectNumber number="{GrandTotal}" unit="{CurrencyCode}" />
+                    <ObjectStatus text="{PoStatus}" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+        <Page id="pageGr" title="{i18n>tabGR}">
+          <content>
+            <Table items="{/GoodsReceipts}">
+              <columns>
+                <Column><Text text="GR ID" /></Column>
+                <Column><Text text="PO ID" /></Column>
+                <Column><Text text="Material" /></Column>
+                <Column><Text text="Accepted / Rejected" /></Column>
+                <Column><Text text="Warehouse" /></Column>
+                <Column><Text text="Inspection" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{GrId}" />
+                    <Text text="{PoId}" />
+                    <Text text="{MaterialName}" />
+                    <Text text="{AcceptedQuantity} / {RejectedQuantity}" />
+                    <Text text="{WarehouseId}" />
+                    <ObjectStatus text="{InspectionStatus}" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+        <Page id="pageInv" title="{i18n>tabInventory}">
+          <content>
+            <Table items="{/Inventory}">
+              <columns>
+                <Column><Text text="Inventory ID" /></Column>
+                <Column><Text text="Material" /></Column>
+                <Column><Text text="Warehouse" /></Column>
+                <Column><Text text="Available" /></Column>
+                <Column><Text text="Reorder Level" /></Column>
+                <Column><Text text="Health" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{InventoryId}" />
+                    <Text text="{MaterialName}" />
+                    <Text text="{WarehouseId}" />
+                    <ObjectNumber number="{AvailableQuantity}" unit="{Uom}" />
+                    <ObjectNumber number="{ReorderLevel}" unit="{Uom}" />
+                    <ObjectStatus text="{AlertStatus}" state="{= ${AlertStatus} === 'LOW_STOCK' ? 'Error' : 'Success' }" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+        <Page id="pageInvoice" title="{i18n>tabInvoices}">
+          <content>
+            <Table id="invoiceTable" items="{/SupplierInvoices}">
+              <headerToolbar>
+                <OverflowToolbar>
+                  <Title text="Supplier Invoices (3-Way Matching)" />
+                  <ToolbarSpacer />
+                  <Button text="{i18n>btnVerifyInv}" type="Emphasized" press=".onVerifyInvoice" />
+                </OverflowToolbar>
+              </headerToolbar>
+              <columns>
+                <Column><Text text="Invoice ID" /></Column>
+                <Column><Text text="Vendor Invoice No" /></Column>
+                <Column><Text text="PO ID" /></Column>
+                <Column><Text text="Total Amount" /></Column>
+                <Column><Text text="Outstanding" /></Column>
+                <Column><Text text="Verification" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{InvoiceId}" />
+                    <Text text="{VendorInvoiceNo}" />
+                    <Text text="{PoId}" />
+                    <ObjectNumber number="{TotalAmount}" unit="{CurrencyCode}" />
+                    <ObjectNumber number="{OutstandingAmount}" unit="{CurrencyCode}" />
+                    <ObjectStatus text="{VerificationStatus}" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+        <Page id="pagePayment" title="{i18n>tabPayments}">
+          <content>
+            <Table items="{/PaymentRecords}">
+              <columns>
+                <Column><Text text="Payment ID" /></Column>
+                <Column><Text text="Invoice ID" /></Column>
+                <Column><Text text="Amount" /></Column>
+                <Column><Text text="Method" /></Column>
+                <Column><Text text="Reference" /></Column>
+                <Column><Text text="Status" /></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{PaymentId}" />
+                    <Text text="{InvoiceId}" />
+                    <ObjectNumber number="{PaymentAmount}" unit="{CurrencyCode}" />
+                    <Text text="{PaymentMethod}" />
+                    <Text text="{TransactionReference}" />
+                    <ObjectStatus text="{PaymentStatus}" state="Success" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Page>
+      </NavContainer>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>

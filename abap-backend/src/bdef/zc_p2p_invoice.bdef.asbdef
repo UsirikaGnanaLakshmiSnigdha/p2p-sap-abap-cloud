@@ -1,0 +1,11 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_P2P_INVOICE alias SupplierInvoice
+{
+  use create;
+  use update;
+
+  use action VerifyInvoice;
+  use action ProcessPayment;
+}

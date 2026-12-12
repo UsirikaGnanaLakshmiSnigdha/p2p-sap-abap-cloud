@@ -1,0 +1,17 @@
+@EndUserText.label : 'P2P Warehouse Master'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_warehouse {
+
+  key client            : abap.clnt not null;
+  key warehouse_uuid    : sysuuid_x16 not null;
+  warehouse_id          : abap.char(16) not null;
+  warehouse_name        : abap.char(100) not null;
+  location              : abap.char(120);
+  manager_name          : abap.char(80);
+  status                : abap.char(20) not null;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

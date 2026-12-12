@@ -1,0 +1,53 @@
+managed implementation in class zbp_i_p2p_invoice unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_INVOICE alias SupplierInvoice
+persistent table zp2p_invoice
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update ( features : instance );
+
+  field ( readonly ) InvoiceUuid, InvoiceId, TotalAmount, PaidAmount, VerificationStatus, MismatchReason, VerifiedBy, VerifiedAt,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) InvoiceUuid;
+  field ( mandatory ) VendorInvoiceNo, PoUuid, InvoicedQuantity, InvoiceAmount;
+
+  determination setInvoiceDefaults on save { create; }
+  validation validateInvoiceNoDuplicate on save { create; field VendorInvoiceNo, PoUuid, InvoicedQuantity, InvoiceAmount; }
+
+  action ( features : instance ) VerifyInvoice result [1] $self;
+  action ( features : instance ) ProcessPayment parameter ZA_P2P_PAY_PARAM result [1] $self;
+
+  mapping for zp2p_invoice
+  {
+    InvoiceUuid        = invoice_uuid;
+    InvoiceId          = invoice_id;
+    VendorInvoiceNo    = vendor_invoice_no;
+    VendorUuid         = vendor_uuid;
+    VendorId           = vendor_id;
+    PoUuid             = po_uuid;
+    PoId               = po_id;
+    GrUuid             = gr_uuid;
+    GrId               = gr_id;
+    InvoiceDate        = invoice_date;
+    InvoicedQuantity   = invoiced_quantity;
+    Uom                = uom;
+    InvoiceAmount      = invoice_amount;
+    TaxAmount          = tax_amount;
+    TotalAmount        = total_amount;
+    PaidAmount         = paid_amount;
+    CurrencyCode       = currency_code;
+    VerificationStatus = verification_status;
+    MismatchReason     = mismatch_reason;
+    VerifiedBy         = verified_by;
+    VerifiedAt         = verified_at;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

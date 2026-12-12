@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material',
+    typeNamePlural: 'Materials',
+    title: { type: #STANDARD, value: 'MaterialName' },
+    description: { type: #STANDARD, value: 'MaterialId' }
+  }
+}
+annotate entity ZC_P2P_MATERIAL with
+{
+  @UI.facet: [
+    { id: 'MaterialInfo', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Material Specifications', position: 10 }
+  ]
+
+  @UI.hidden: true
+  MaterialUuid;
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], selectionField: [{ position: 10 }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Material ID'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Material Name'
+  MaterialName;
+
+  @UI: { lineItem: [{ position: 30 }], selectionField: [{ position: 20 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Category'
+  MaterialCategory;
+
+  @UI: { identification: [{ position: 40 }] }
+  @EndUserText.label: 'Description'
+  Description;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Unit Price'
+  UnitPrice;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Current Stock'
+  CurrentStock;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Reorder Level'
+  ReorderLevel;
+
+  @UI: { lineItem: [{ position: 70 }], selectionField: [{ position: 30 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Warehouse'
+  WarehouseId;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], identification: [{ position: 90 }] }
+  @EndUserText.label: 'Stock Health'
+  StockHealth;
+
+  @UI: { lineItem: [{ position: 90 }], identification: [{ position: 100 }] }
+  @EndUserText.label: 'Material Status'
+  MaterialStatus;
+}

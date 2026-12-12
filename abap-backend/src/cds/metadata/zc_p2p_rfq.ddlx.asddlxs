@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'RFQ / Quotation',
+    typeNamePlural: 'RFQs & Vendor Quotations',
+    title: { type: #STANDARD, value: 'RfqId' },
+    description: { type: #STANDARD, value: 'VendorName' }
+  }
+}
+annotate entity ZC_P2P_RFQ with
+{
+  @UI.facet: [
+    { id: 'RfqDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Quotation Details', position: 10 }
+  ]
+
+  @UI.hidden: true
+  RfqUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH },
+      { type: #FOR_ACTION, dataAction: 'SelectBestQuotation', label: 'Select Quotation' },
+      { type: #FOR_ACTION, dataAction: 'RejectQuotation', label: 'Reject Quotation' }
+    ],
+    selectionField: [{ position: 10 }],
+    identification: [{ position: 10 }]
+  }
+  @EndUserText.label: 'RFQ ID'
+  RfqId;
+
+  @UI: { lineItem: [{ position: 20 }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Requisition ID'
+  PrId;
+
+  @UI: { lineItem: [{ position: 30 }], selectionField: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Vendor'
+  VendorId;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Material'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Quantity'
+  Quantity;
+
+  @UI: { lineItem: [{ position: 60, importance: #HIGH }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Quoted Unit Price'
+  QuotedPrice;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Delivery Lead Time (Days)'
+  DeliveryTime;
+
+  @UI: { lineItem: [{ position: 80 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Validity Date'
+  ValidityDate;
+
+  @UI: { lineItem: [{ position: 90, importance: #HIGH }], selectionField: [{ position: 40 }], identification: [{ position: 90 }] }
+  @EndUserText.label: 'Quotation Status'
+  QuotationStatus;
+}

@@ -1,0 +1,27 @@
+@EndUserText.label : 'P2P Vendor Master'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_vendor {
+
+  key client            : abap.clnt not null;
+  key vendor_uuid       : sysuuid_x16 not null;
+  vendor_id             : abap.char(16) not null;
+  vendor_name           : abap.char(100) not null;
+  contact_person        : abap.char(80);
+  email                 : abap.char(120);
+  phone                 : abap.char(30);
+  address               : abap.char(200);
+  city                  : abap.char(60);
+  gst_number            : abap.char(20);
+  payment_terms         : abap.char(20);
+  vendor_status         : abap.char(20) not null;
+  created_date          : abap.dats;
+  created_by            : abp_creation_user;
+  created_at            : abp_creation_tstmpl;
+  last_changed_by       : abp_lastchange_user;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

@@ -1,0 +1,73 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Requisition',
+    typeNamePlural: 'Purchase Requisitions',
+    title: { type: #STANDARD, value: 'PrId' },
+    description: { type: #STANDARD, value: 'MaterialName' }
+  }
+}
+annotate entity ZC_P2P_PR with
+{
+  @UI.facet: [
+    { id: 'PRDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Requisition Details', position: 10 }
+  ]
+
+  @UI.hidden: true
+  PrUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH },
+      { type: #FOR_ACTION, dataAction: 'SubmitRequisition', label: 'Submit' },
+      { type: #FOR_ACTION, dataAction: 'ApproveRequisition', label: 'Approve' },
+      { type: #FOR_ACTION, dataAction: 'RejectRequisition', label: 'Reject' },
+      { type: #FOR_ACTION, dataAction: 'CreatePurchaseOrder', label: 'Create PO' }
+    ],
+    selectionField: [{ position: 10 }],
+    identification: [
+      { position: 10 },
+      { type: #FOR_ACTION, dataAction: 'SubmitRequisition', label: 'Submit Requisition' },
+      { type: #FOR_ACTION, dataAction: 'ApproveRequisition', label: 'Approve Requisition' },
+      { type: #FOR_ACTION, dataAction: 'RejectRequisition', label: 'Reject Requisition' }
+    ]
+  }
+  @EndUserText.label: 'Requisition ID'
+  PrId;
+
+  @UI: { lineItem: [{ position: 20 }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Requester'
+  RequesterId;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Material'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Quantity'
+  Quantity;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Estimated Price'
+  EstimatedPrice;
+
+  @UI: { lineItem: [{ position: 60 }], selectionField: [{ position: 30 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Department'
+  Department;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Required Date'
+  RequiredDate;
+
+  @UI: { identification: [{ position: 80 }] }
+  @EndUserText.label: 'Justification'
+  Justification;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], selectionField: [{ position: 40 }], identification: [{ position: 90 }] }
+  @EndUserText.label: 'Approval Status'
+  ApprovalStatus;
+
+  @UI: { identification: [{ position: 100 }] }
+  @EndUserText.label: 'Rejection Reason'
+  RejectionReason;
+}

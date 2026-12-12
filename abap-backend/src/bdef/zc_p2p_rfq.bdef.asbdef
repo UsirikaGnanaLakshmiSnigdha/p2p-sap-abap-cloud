@@ -1,0 +1,12 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_P2P_RFQ alias RfqQuotation
+{
+  use create;
+  use update;
+  use delete;
+
+  use action SelectBestQuotation;
+  use action RejectQuotation;
+}

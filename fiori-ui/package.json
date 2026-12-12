@@ -1,0 +1,17 @@
+{
+  "name": "p2p-sap-fiori-ui",
+  "version": "1.0.0",
+  "description": "SAP Fiori Elements / SAPUI5 Application for Procure to Pay (P2P) bound to OData V4 ZUI_P2P_PROCUREMENT_O4",
+  "main": "webapp/index.html",
+  "scripts": {
+    "start": "fiori run --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false#p2p-procurement-tile\"",
+    "build": "ui5 build --clean-dest --include-task=generateManifestBundle generateCachebusterInfo"
+  },
+  "devDependencies": {
+    "@sap/ux-specification": "^1.120.0",
+    "@ui5/cli": "^3.11.0"
+  },
+  "ui5": {
+    "dependencies": []
+  }
+}

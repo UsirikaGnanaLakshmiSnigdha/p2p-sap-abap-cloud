@@ -1,0 +1,13 @@
+{
+  "name": "p2p-local-demo",
+  "version": "1.0.0",
+  "description": "Optional Local Demonstration Server & Fiori-inspired UI for SAP ABAP Cloud P2P System",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

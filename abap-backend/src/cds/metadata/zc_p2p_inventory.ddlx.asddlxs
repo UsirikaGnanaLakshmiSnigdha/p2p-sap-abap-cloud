@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Inventory Record',
+    typeNamePlural: 'Inventory Balances',
+    title: { type: #STANDARD, value: 'MaterialName' },
+    description: { type: #STANDARD, value: 'WarehouseId' }
+  }
+}
+annotate entity ZC_P2P_INVENTORY with
+{
+  @UI.facet: [
+    { id: 'InvDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Warehouse Stock Balance', position: 10 }
+  ]
+
+  @UI.hidden: true
+  InventoryUuid;
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Inventory ID'
+  InventoryId;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], selectionField: [{ position: 10 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Material ID'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }], selectionField: [{ position: 20 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Warehouse'
+  WarehouseId;
+
+  @UI: { lineItem: [{ position: 40, importance: #HIGH }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Available Qty'
+  AvailableQuantity;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Reserved Qty'
+  ReservedQuantity;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Reorder Level'
+  ReorderLevel;
+
+  @UI: { lineItem: [{ position: 70, importance: #HIGH }], selectionField: [{ position: 30 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Stock Alert'
+  AlertStatus;
+}

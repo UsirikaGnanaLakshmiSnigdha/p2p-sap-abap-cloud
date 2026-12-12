@@ -1,0 +1,60 @@
+managed implementation in class zbp_i_p2p_po unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_PO alias PurchaseOrder
+persistent table zp2p_po
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly ) PoUuid, PoId, ReceivedQuantity, TotalAmount, TaxAmount, GrandTotal, PoStatus,
+                     RejectionReason, ApprovedBy, ApprovedAt, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) PoUuid;
+  field ( mandatory ) VendorUuid, MaterialUuid, Quantity, UnitPrice, ExpectedDeliveryDate;
+
+  determination setPoDefaults on save { create; }
+  determination calculateTotals on modify { field Quantity, UnitPrice, TaxRate; }
+  validation validatePo on save { create; update; field Quantity, UnitPrice, VendorUuid, MaterialUuid, PrUuid; }
+
+  action ( features : instance ) ApprovePurchaseOrder result [1] $self;
+  action ( features : instance ) RejectPurchaseOrder parameter ZA_P2P_REJECT_REASON result [1] $self;
+  action ( features : instance ) RecordGoodsReceipt parameter ZA_P2P_GR_PARAM result [1] $self;
+
+  mapping for zp2p_po
+  {
+    PoUuid               = po_uuid;
+    PoId                 = po_id;
+    PrUuid               = pr_uuid;
+    PrId                 = pr_id;
+    RfqUuid              = rfq_uuid;
+    RfqId                = rfq_id;
+    VendorUuid           = vendor_uuid;
+    VendorId             = vendor_id;
+    OrderDate            = order_date;
+    ExpectedDeliveryDate = expected_delivery_date;
+    MaterialUuid         = material_uuid;
+    MaterialId           = material_id;
+    Quantity             = quantity;
+    ReceivedQuantity     = received_quantity;
+    Uom                  = uom;
+    UnitPrice            = unit_price;
+    TotalAmount          = total_amount;
+    TaxRate              = tax_rate;
+    TaxAmount            = tax_amount;
+    GrandTotal           = grand_total;
+    CurrencyCode         = currency_code;
+    PoStatus             = po_status;
+    RejectionReason      = rejection_reason;
+    ApprovedBy           = approved_by;
+    ApprovedAt           = approved_at;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+    LocalLastChangedAt   = local_last_changed_at;
+  }
+}

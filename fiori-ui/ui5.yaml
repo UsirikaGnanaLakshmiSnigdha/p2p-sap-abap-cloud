@@ -1,0 +1,19 @@
+specVersion: "3.0"
+metadata:
+  name: p2p.procurement.fiori
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: https://<YOUR_SAP_BTP_ABAP_HOST>
+            destination: abap-cloud-default
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp

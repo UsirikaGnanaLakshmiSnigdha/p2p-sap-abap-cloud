@@ -1,0 +1,33 @@
+@EndUserText.label : 'P2P Goods Receipt'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_gr {
+
+  key client            : abap.clnt not null;
+  key gr_uuid           : sysuuid_x16 not null;
+  gr_id                 : abap.char(20) not null;
+  po_uuid               : sysuuid_x16 not null;
+  po_id                 : abap.char(20) not null;
+  material_uuid         : sysuuid_x16 not null;
+  material_id           : abap.char(16) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_gr.uom'
+  received_quantity     : abap.quan(13,3) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_gr.uom'
+  rejected_quantity     : abap.quan(13,3) not null;
+  @Semantics.quantity.unitOfMeasure : 'zp2p_gr.uom'
+  accepted_quantity     : abap.quan(13,3) not null;
+  uom                   : abap.unit(3) not null;
+  receipt_date          : abap.dats not null;
+  warehouse_id          : abap.char(16) not null;
+  inspection_status     : abap.char(20) not null;
+  remarks               : abap.char(255);
+  received_by           : abap.char(20);
+  created_by            : abp_creation_user;
+  created_at            : abp_creation_tstmpl;
+  last_changed_by       : abp_lastchange_user;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

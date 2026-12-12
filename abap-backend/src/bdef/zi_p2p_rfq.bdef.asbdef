@@ -1,0 +1,49 @@
+managed implementation in class zbp_i_p2p_rfq unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_RFQ alias RfqQuotation
+persistent table zp2p_rfq
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly ) RfqUuid, RfqId, QuotationStatus, CreatedDate, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) RfqUuid;
+  field ( mandatory ) VendorUuid, MaterialUuid, Quantity, QuotedPrice, ValidityDate, DeliveryTime;
+
+  determination setRfqDefaults on save { create; }
+  validation validateRfq on save { create; update; field Quantity, QuotedPrice, DeliveryTime, VendorUuid; }
+
+  action ( features : instance ) SelectBestQuotation result [1] $self;
+  action ( features : instance ) RejectQuotation result [1] $self;
+
+  mapping for zp2p_rfq
+  {
+    RfqUuid            = rfq_uuid;
+    RfqId              = rfq_id;
+    PrUuid             = pr_uuid;
+    PrId               = pr_id;
+    VendorUuid         = vendor_uuid;
+    VendorId           = vendor_id;
+    MaterialUuid       = material_uuid;
+    MaterialId         = material_id;
+    Quantity           = quantity;
+    Uom                = uom;
+    QuotedPrice        = quoted_price;
+    CurrencyCode       = currency_code;
+    ValidityDate       = validity_date;
+    DeliveryTime       = delivery_time;
+    QuotationStatus    = quotation_status;
+    Notes              = notes;
+    CreatedDate        = created_date;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

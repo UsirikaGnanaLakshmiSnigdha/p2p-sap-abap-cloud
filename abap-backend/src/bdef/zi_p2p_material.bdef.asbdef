@@ -1,0 +1,41 @@
+managed implementation in class zbp_i_p2p_material unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_MATERIAL alias Material
+persistent table zp2p_material
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) MaterialUuid, MaterialId, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) MaterialUuid;
+  field ( mandatory ) MaterialName, Uom, UnitPrice, CurrencyCode, ReorderLevel, WarehouseId;
+
+  determination setMaterialDefaults on save { create; }
+  validation validateMaterial on save { create; update; field UnitPrice, ReorderLevel, CurrentStock, WarehouseId; }
+
+  mapping for zp2p_material
+  {
+    MaterialUuid       = material_uuid;
+    MaterialId         = material_id;
+    MaterialName       = material_name;
+    MaterialCategory   = material_category;
+    Description        = description;
+    Uom                = uom;
+    UnitPrice          = unit_price;
+    CurrencyCode       = currency_code;
+    ReorderLevel       = reorder_level;
+    CurrentStock       = current_stock;
+    WarehouseId        = warehouse_id;
+    MaterialStatus     = material_status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

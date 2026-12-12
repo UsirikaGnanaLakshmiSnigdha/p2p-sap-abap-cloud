@@ -1,0 +1,53 @@
+managed implementation in class zbp_i_p2p_pr unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_PR alias PurchaseRequisition
+persistent table zp2p_pr
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly ) PrUuid, PrId, RequesterId, PrDate, ApprovalStatus, RejectionReason, ApprovedBy, ApprovedAt,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) PrUuid;
+  field ( mandatory ) MaterialUuid, Quantity, Department, RequiredDate, Justification;
+
+  determination setDefaults on save { create; }
+  determination calculateEstimatedPrice on modify { field MaterialUuid, Quantity; }
+  validation validateQuantityAndDates on save { create; update; field Quantity, RequiredDate, MaterialUuid; }
+
+  action ( features : instance ) SubmitRequisition result [1] $self;
+  action ( features : instance ) ApproveRequisition result [1] $self;
+  action ( features : instance ) RejectRequisition parameter ZA_P2P_REJECT_REASON result [1] $self;
+  action ( features : instance ) CreatePurchaseOrder parameter ZA_P2P_CREATE_PO_PARAM result [1] $self;
+
+  mapping for zp2p_pr
+  {
+    PrUuid             = pr_uuid;
+    PrId               = pr_id;
+    RequesterId        = requester_id;
+    PrDate             = pr_date;
+    MaterialUuid       = material_uuid;
+    MaterialId         = material_id;
+    Quantity           = quantity;
+    Uom                = uom;
+    EstimatedPrice     = estimated_price;
+    CurrencyCode       = currency_code;
+    Department         = department;
+    RequiredDate       = required_date;
+    Justification      = justification;
+    ApprovalStatus     = approval_status;
+    RejectionReason    = rejection_reason;
+    ApprovedBy         = approved_by;
+    ApprovedAt         = approved_at;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

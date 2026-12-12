@@ -1,0 +1,77 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order',
+    typeNamePlural: 'Purchase Orders',
+    title: { type: #STANDARD, value: 'PoId' },
+    description: { type: #STANDARD, value: 'VendorName' }
+  }
+}
+annotate entity ZC_P2P_PO with
+{
+  @UI.facet: [
+    { id: 'PoGeneral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Purchase Order Overview', position: 10 },
+    { id: 'PoReceipts', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Goods Receipts', position: 20, targetElement: '_GoodsReceipt' },
+    { id: 'PoInvoices', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Supplier Invoices', position: 30, targetElement: '_Invoice' }
+  ]
+
+  @UI.hidden: true
+  PoUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH },
+      { type: #FOR_ACTION, dataAction: 'ApprovePurchaseOrder', label: 'Approve PO' },
+      { type: #FOR_ACTION, dataAction: 'RejectPurchaseOrder', label: 'Reject PO' },
+      { type: #FOR_ACTION, dataAction: 'RecordGoodsReceipt', label: 'Record GR' }
+    ],
+    selectionField: [{ position: 10 }],
+    identification: [
+      { position: 10 },
+      { type: #FOR_ACTION, dataAction: 'ApprovePurchaseOrder', label: 'Approve PO' },
+      { type: #FOR_ACTION, dataAction: 'RejectPurchaseOrder', label: 'Reject PO' }
+    ]
+  }
+  @EndUserText.label: 'Purchase Order ID'
+  PoId;
+
+  @UI: { lineItem: [{ position: 20 }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Vendor'
+  VendorId;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Material'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Order Qty'
+  Quantity;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Received Qty'
+  ReceivedQuantity;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Outstanding Qty'
+  OutstandingQuantity;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Unit Price'
+  UnitPrice;
+
+  @UI: { identification: [{ position: 80 }] }
+  @EndUserText.label: 'Net Amount'
+  TotalAmount;
+
+  @UI: { identification: [{ position: 90 }] }
+  @EndUserText.label: 'Tax Amount'
+  TaxAmount;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], identification: [{ position: 100 }] }
+  @EndUserText.label: 'Grand Total'
+  GrandTotal;
+
+  @UI: { lineItem: [{ position: 90, importance: #HIGH }], selectionField: [{ position: 30 }], identification: [{ position: 110 }] }
+  @EndUserText.label: 'PO Status'
+  PoStatus;
+}

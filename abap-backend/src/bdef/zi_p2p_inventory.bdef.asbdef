@@ -1,0 +1,34 @@
+managed implementation in class zbp_i_p2p_inventory unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_INVENTORY alias Inventory
+persistent table zp2p_inventory
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+
+  field ( readonly ) InventoryUuid, InventoryId, LastUpdatedDate, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) InventoryUuid;
+
+  validation validateNonNegativeStock on save { create; update; field AvailableQuantity, ReservedQuantity, ReorderLevel; }
+
+  mapping for zp2p_inventory
+  {
+    InventoryUuid      = inventory_uuid;
+    InventoryId        = inventory_id;
+    MaterialUuid       = material_uuid;
+    MaterialId         = material_id;
+    WarehouseId        = warehouse_id;
+    AvailableQuantity  = available_quantity;
+    ReservedQuantity   = reserved_quantity;
+    ReorderLevel       = reorder_level;
+    Uom                = uom;
+    LastUpdatedDate    = last_updated_date;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

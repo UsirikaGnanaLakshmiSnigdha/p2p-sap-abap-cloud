@@ -1,0 +1,41 @@
+managed implementation in class zbp_i_p2p_payment unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_PAYMENT alias PaymentRecord
+persistent table zp2p_payment
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+
+  field ( readonly ) PaymentUuid, PaymentId, PaymentStatus, ProcessedBy, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) PaymentUuid;
+  field ( mandatory ) InvoiceUuid, PaymentAmount, PaymentMethod, TransactionReference;
+
+  determination applyPaymentToInvoice on save { create; }
+  validation validatePaymentBalance on save { create; field InvoiceUuid, PaymentAmount, TransactionReference; }
+
+  mapping for zp2p_payment
+  {
+    PaymentUuid          = payment_uuid;
+    PaymentId            = payment_id;
+    InvoiceUuid          = invoice_uuid;
+    InvoiceId            = invoice_id;
+    VendorUuid           = vendor_uuid;
+    VendorId             = vendor_id;
+    PaymentDate          = payment_date;
+    PaymentAmount        = payment_amount;
+    CurrencyCode         = currency_code;
+    PaymentMethod        = payment_method;
+    PaymentStatus        = payment_status;
+    TransactionReference = transaction_reference;
+    ProcessedBy          = processed_by;
+    Remarks              = remarks;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+    LocalLastChangedAt   = local_last_changed_at;
+  }
+}

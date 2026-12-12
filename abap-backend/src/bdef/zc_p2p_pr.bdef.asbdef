@@ -1,0 +1,14 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_P2P_PR alias PurchaseRequisition
+{
+  use create;
+  use update;
+  use delete;
+
+  use action SubmitRequisition;
+  use action ApproveRequisition;
+  use action RejectRequisition;
+  use action CreatePurchaseOrder;
+}

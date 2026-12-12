@@ -1,0 +1,42 @@
+managed implementation in class zbp_i_p2p_gr unique;
+strict ( 2 );
+
+define behavior for ZI_P2P_GR alias GoodsReceipt
+persistent table zp2p_gr
+lock master
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+{
+  create;
+
+  field ( readonly ) GrUuid, GrId, AcceptedQuantity, InspectionStatus, ReceivedBy, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( numbering : managed ) GrUuid;
+  field ( mandatory ) PoUuid, ReceivedQuantity, WarehouseId;
+
+  determination calculateAndPostStock on save { create; }
+  validation validateReceiptQuantities on save { create; field PoUuid, ReceivedQuantity, RejectedQuantity, WarehouseId; }
+
+  mapping for zp2p_gr
+  {
+    GrUuid             = gr_uuid;
+    GrId               = gr_id;
+    PoUuid             = po_uuid;
+    PoId               = po_id;
+    MaterialUuid       = material_uuid;
+    MaterialId         = material_id;
+    ReceivedQuantity   = received_quantity;
+    RejectedQuantity   = rejected_quantity;
+    AcceptedQuantity   = accepted_quantity;
+    Uom                = uom;
+    ReceiptDate        = receipt_date;
+    WarehouseId        = warehouse_id;
+    InspectionStatus   = inspection_status;
+    Remarks            = remarks;
+    ReceivedBy         = received_by;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

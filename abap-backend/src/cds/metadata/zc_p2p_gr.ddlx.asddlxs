@@ -1,0 +1,54 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Goods Receipt',
+    typeNamePlural: 'Goods Receipts',
+    title: { type: #STANDARD, value: 'GrId' },
+    description: { type: #STANDARD, value: 'PoId' }
+  }
+}
+annotate entity ZC_P2P_GR with
+{
+  @UI.facet: [
+    { id: 'GrInfo', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Goods Receipt Details', position: 10 }
+  ]
+
+  @UI.hidden: true
+  GrUuid;
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], selectionField: [{ position: 10 }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Goods Receipt ID'
+  GrId;
+
+  @UI: { lineItem: [{ position: 20 }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Purchase Order ID'
+  PoId;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Material ID'
+  MaterialId;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Received Qty'
+  ReceivedQuantity;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Rejected Qty'
+  RejectedQuantity;
+
+  @UI: { lineItem: [{ position: 60, importance: #HIGH }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Accepted Qty'
+  AcceptedQuantity;
+
+  @UI: { lineItem: [{ position: 70 }], selectionField: [{ position: 30 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Warehouse'
+  WarehouseId;
+
+  @UI: { lineItem: [{ position: 80 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Receipt Date'
+  ReceiptDate;
+
+  @UI: { lineItem: [{ position: 90, importance: #HIGH }], identification: [{ position: 90 }] }
+  @EndUserText.label: 'Inspection Status'
+  InspectionStatus;
+}

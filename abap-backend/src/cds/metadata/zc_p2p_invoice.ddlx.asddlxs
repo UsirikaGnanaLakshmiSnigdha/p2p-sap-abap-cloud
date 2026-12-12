@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Supplier Invoice',
+    typeNamePlural: 'Supplier Invoices',
+    title: { type: #STANDARD, value: 'InvoiceId' },
+    description: { type: #STANDARD, value: 'VendorInvoiceNo' }
+  }
+}
+annotate entity ZC_P2P_INVOICE with
+{
+  @UI.facet: [
+    { id: 'InvoiceOverview', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Invoice & 3-Way Match', position: 10 },
+    { id: 'InvoicePayments', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Payment History', position: 20, targetElement: '_Payment' }
+  ]
+
+  @UI.hidden: true
+  InvoiceUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH },
+      { type: #FOR_ACTION, dataAction: 'VerifyInvoice', label: 'Verify (3-Way Match)' },
+      { type: #FOR_ACTION, dataAction: 'ProcessPayment', label: 'Record Payment' }
+    ],
+    selectionField: [{ position: 10 }],
+    identification: [
+      { position: 10 },
+      { type: #FOR_ACTION, dataAction: 'VerifyInvoice', label: 'Run 3-Way Match' },
+      { type: #FOR_ACTION, dataAction: 'ProcessPayment', label: 'Record Payment' }
+    ]
+  }
+  @EndUserText.label: 'Invoice ID'
+  InvoiceId;
+
+  @UI: { lineItem: [{ position: 20 }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Vendor Invoice No'
+  VendorInvoiceNo;
+
+  @UI: { lineItem: [{ position: 30 }], selectionField: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Purchase Order'
+  PoId;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Vendor'
+  VendorId;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Total Amount'
+  TotalAmount;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Paid Amount'
+  PaidAmount;
+
+  @UI: { lineItem: [{ position: 70, importance: #HIGH }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Outstanding Balance'
+  OutstandingAmount;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], selectionField: [{ position: 40 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Verification Status'
+  VerificationStatus;
+
+  @UI: { identification: [{ position: 90 }] }
+  @EndUserText.label: 'Mismatch Reason'
+  MismatchReason;
+}

@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Vendor',
+    typeNamePlural: 'Vendors',
+    title: { type: #STANDARD, value: 'VendorName' },
+    description: { type: #STANDARD, value: 'VendorId' }
+  }
+}
+annotate entity ZC_P2P_VENDOR with
+{
+  @UI.facet: [
+    { id: 'VendorDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Vendor Details', position: 10 }
+  ]
+
+  @UI.hidden: true
+  VendorUuid;
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], selectionField: [{ position: 10 }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Vendor ID'
+  VendorId;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], selectionField: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Vendor Name'
+  VendorName;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Contact Person'
+  ContactPerson;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Email'
+  Email;
+
+  @UI: { identification: [{ position: 50 }] }
+  @EndUserText.label: 'Phone'
+  Phone;
+
+  @UI: { identification: [{ position: 60 }] }
+  @EndUserText.label: 'Address'
+  Address;
+
+  @UI: { lineItem: [{ position: 50 }], selectionField: [{ position: 30 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'City'
+  City;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'GST Number'
+  GstNumber;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 90 }] }
+  @EndUserText.label: 'Payment Terms'
+  PaymentTerms;
+
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], selectionField: [{ position: 40 }], identification: [{ position: 100 }] }
+  @EndUserText.label: 'Vendor Status'
+  VendorStatus;
+
+  @UI: { identification: [{ position: 110 }] }
+  @EndUserText.label: 'Created Date'
+  CreatedDate;
+}

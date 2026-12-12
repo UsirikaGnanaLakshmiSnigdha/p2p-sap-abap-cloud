@@ -1,0 +1,19 @@
+@EndUserText.label : 'P2P Application User Role Mapping'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zp2p_user_role {
+
+  key client            : abap.clnt not null;
+  key user_uuid         : sysuuid_x16 not null;
+  user_id               : abap.char(20) not null;
+  sap_username          : abap.char(12) not null;
+  full_name             : abap.char(100) not null;
+  email                 : abap.char(120) not null;
+  department            : abap.char(60) not null;
+  role_code             : abap.char(24) not null;
+  status                : abap.char(16) not null;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}
